@@ -13,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   forecast:
+    # Avoid repeated errors when Pages is disabled. A manual run always retries.
+    if: github.event_name == 'workflow_dispatch' || toJSON(github.event.repository.has_pages) != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
