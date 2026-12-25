@@ -25,6 +25,8 @@ jobs:
         env:
           KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
         run: python3 -B seoul.py
+      - name: Add photos
+        run: if [ -d photos ]; then cp -r photos public/; fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: public
